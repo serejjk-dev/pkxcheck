@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.DS_Store
+.superpowers/
+test-results/
+playwright-report/
+.design-shots/
+
+# Copied guide without a license (vercel-labs/agent-skills): kept locally, not redistributed.
+.claude/skills/web-design-guidelines/
+
+# Private, kept out of the public repository.
+PLAN.md
+CLAUDE.md
+.release/

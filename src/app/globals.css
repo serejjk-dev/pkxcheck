@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+
+/* Only PKX tokens exist as utilities: no stray Tailwind palette colors, radii or sizes. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-exposed: var(--exposed);
+  --color-hidden: var(--hidden);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  /* Scale 13 / 15 / 17 / 22 / 32 */
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 15px;
+  --text-base--line-height: 24px;
+  --text-lg: 17px;
+  --text-lg--line-height: 24px;
+  --text-xl: 22px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 32px;
+  --text-2xl--line-height: 40px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --container-column: 720px;
+  --container-wide: 1120px;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Scroll lock for a modal <dialog>, without inline styles (CSP). */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* Dense hatching: the hidden layer of a key. currentColor sets the tone. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      currentColor 0,
+      currentColor 1px,
+      transparent 1px,
+      transparent 3.5px
+    );
+  }
+
+  /* Key layer cell. The plate covers the value and slides away once when revealed. */
+  .layer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .layer-plate {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  /* The end state is a plain rule, so the key stays visible even if the animation never runs;
+     the animation only plays the way there, once. */
+  .layer[data-state='revealed'] .layer-plate {
+    transform: translateX(101%);
+    animation: plate-out 450ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  @keyframes plate-out {
+    from {
+      transform: translateX(0);
+    }
+  }
+
+  /* Reopening a row shows the key directly; reduced motion never animates. */
+  .layer[data-state='revealed'][data-instant] .layer-plate {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .layer[data-state='revealed'] .layer-plate {
+      animation: none;
+    }
+  }
+
+  /* Monospace value split into groups of 4 without inserting characters into the copy text. */
+  .groups > span + span {
+    margin-left: 0.4ch;
+  }
+}

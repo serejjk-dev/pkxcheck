@@ -1,0 +1,58 @@
+{
+  "name": "pkx",
+  "version": "0.0.0",
+  "private": true,
+  "license": "PolyForm-Shield-1.0.0",
+  "packageManager": "pnpm@12.26.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/postbuild.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
+    "audit": "pnpm audit && pnpm audit signatures",
+    "design:shots": "PKX_DESIGN=1 next build && PKX_DESIGN=1 node scripts/postbuild.ts && PLAYWRIGHT_BROWSERS_PATH=0 node scripts/design-shots.ts",
+    "home:shots": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/home-shots.ts",
+    "perf": "PLAYWRIGHT_BROWSERS_PATH=0 node scripts/perf.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@radix-ui/react-accordion": "1.3.1",
+    "@radix-ui/react-tabs": "1.2.1",
+    "@radix-ui/react-tooltip": "1.4.1",
+    "@scure/base": "2.4.0",
+    "@scure/btc-signer": "2.4.1",
+    "lucide-react": "1.84.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.3",
+      "onFail": "download"
+    }
+  }
+}

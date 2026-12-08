@@ -1,0 +1,28 @@
+/* PKX tokens, see DESIGN.md. Dark is the default; light follows the system setting.
+   Values are tested for WCAG contrast in tests/unit/design/tokens.test.ts. */
+
+:root {
+  color-scheme: dark;
+  --bg: #101418;
+  --surface: #171d23;
+  --line: #2a333d;
+  --text: #e8edf2;
+  --muted: #93a1af;
+  --exposed: #ffb02e;
+  --hidden: #7fb2d9;
+  --error: #ff7a70;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --line: #d5dce3;
+    --text: #131a21;
+    --muted: #55636f;
+    --exposed: #8a5300;
+    --hidden: #1f5f8b;
+    --error: #b3261e;
+  }
+}

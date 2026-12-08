@@ -1,0 +1,12 @@
+# Supply-chain policy: new versions wait 7 days, dependency install scripts stay off.
+# Versions must be at least 7 days old, with no exceptions.
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+# Dependency install/build scripts are blocked; an unapproved one fails the install.
+# Approve individually (allowBuilds) only after the owner agrees.
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+# Only direct dependencies may come from git/tarball sources.
+blockExoticSubdeps: true
+# Save exact versions, no ^ ranges.
+saveExact: true

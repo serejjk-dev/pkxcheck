@@ -1,0 +1,12 @@
+// Cloudflare Workers static assets: assets-only Worker, no Worker script.
+// out/_headers (CSP, security headers) and out/_redirects (/go/*) are honored for asset responses.
+// The custom domain is attached in the Cloudflare dashboard later; the domain itself lives only in src/config/site.ts.
+{
+  "name": "pkx",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
