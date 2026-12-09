@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { isPlaceholder, monetization } from '@/config/monetization.config'
+import { ApiRequestForm } from '@/features/business/ApiRequestForm'
 import { Notice } from '@/ui/Notice'
 import { A, P, Section, TextPage } from '@/ui/Prose'
 
@@ -31,20 +32,29 @@ export default function BusinessPage() {
           The free check on this site stays free, without an account, whatever we build. See <A href="/disclosure">Disclosure</A>.
         </P>
       </Section>
-      <Section id="contact" title="Contact">
-        {placeholder ? (
+      {placeholder ? (
+        <Section id="contact" title="Contact">
           <Notice tone="error" title="The contact address isn’t set up yet.">
             <span className="font-mono" translate="no">
               {email}
             </span>{' '}
             is a placeholder.
           </Notice>
-        ) : (
-          <P>
-            Write to <A href={`mailto:${email}`}>{email}</A> with your use case and the number of addresses.
-          </P>
-        )}
-      </Section>
+        </Section>
+      ) : (
+        <>
+          <Section id="api-access" title="Request API access">
+            <P>The API isn’t open yet. Tell us what you need, and we’ll write back when we can give you a key.</P>
+            <ApiRequestForm to={email} />
+          </Section>
+          <Section id="contact" title="Contact">
+            <P>
+              For the embeddable check or a treasury report, write to <A href={`mailto:${email}`}>{email}</A> with your use case and the number
+              of addresses.
+            </P>
+          </Section>
+        </>
+      )}
     </TextPage>
   )
 }
